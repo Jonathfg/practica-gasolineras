@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    container_name: gasolineras-db
+    environment:
+      POSTGRES_USER: alumno
+      POSTGRES_PASSWORD: alumno123
+      POSTGRES_DB: gasolineras
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./src/main/resources/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U alumno -d gasolineras"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
